@@ -1,6 +1,6 @@
 # How to evaluate on NPU with OpenVINO GenAI
 
-Download [optimum-intel](https://github.com/shjiyang-intel/optimum-intel/tree/mmlu) that support GenAI backend, install it in local python env.
+Download [optimum-intel](https://github.com/dongmovidius/optimum-intel/tree/genai) that support GenAI backend, install it in local python env.
 ```
 python -m pip install .
 ```
