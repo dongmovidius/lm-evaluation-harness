@@ -1,3 +1,44 @@
+# How to evaluate on NPU with OpenVINO GenAI
+
+Download [optimum-intel](https://github.com/dongmovidius/optimum-intel/tree/genai) that support GenAI backend, install it in local python env.
+```
+python -m pip install .
+```
+
+Install harness in local python env
+```
+python -m pip install -e .
+```
+
+Run `lm_eval` with OpenVINO GenAI backend!
+
+```
+lm_eval --model openvino_genai --model_args pretrained=TinyLlama-1.1B-Chat-v1.0 --tasks mmlu_pro_histpry --device NPU
+```
+
+Alternatively
+
+- Provide configs to LLM Model, default `max_prompt_len=1024,min_response_len=150`
+```
+lm_eval --model openvino_genai --model_args pretrained=DeepSeek-R1-Distill-Qwen-1.5B,max_prompt_len=2048,min_response_len=200 --tasks mmlu_pro_history --device NPU
+```
+
+- Provide configs to generation config.
+
+> note: Only works in `generate_until` function in Harness, if your task uses `loglikelihood` to calculate accuracy, currently, there is no way to pass them.
+
+```
+lm_eval --model openvino_genai --model_args pretrained=DeepSeek-R1-Distill-Qwen-1.5B --gen_kwargs temperature=0.6,do_sample=True,top_p=0.95,eos_token_id=151643 --tasks mmlu_pro_history --device NPU
+```
+
+
+**Note**
+
+- Harness support NPU and GPU both with GenAI. Default you could install public/nightly OpenVINO archieves/wheel, but if your task requires `loglikelihood`, please build OpenVINO/GenAI from resource [shjiyang-intel/openvino](https://github.com/shjiyang-intel/openvino). See more in [build.md](./build.md)
+- Supported tasks: `MMLU-Pro` , `GSM8K`, `IFEval`, `truthfulqa_gen`, `MMLU`
+
+
+
 # Language Model Evaluation Harness
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.10256836.svg)](https://doi.org/10.5281/zenodo.10256836)
